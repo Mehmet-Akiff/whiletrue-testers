@@ -1,0 +1,47 @@
+name: Tester QA Feedback (No Email)
+description: Anonymized closed-testing bug report or UI feedback for while(true); apps.
+title: "[QA] "
+labels: ["qa-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Privacy Notice:** Do **NOT** post your personal email address here. Public GitHub issues are used only for anonymized QA feedback and release improvements.
+  - type: dropdown
+    id: app
+    attributes:
+      label: App Tested
+      options:
+        - "Acil Durum Haberleşme (MeshRescue) - com.whiletrue.mesh_rescue"
+        - "Ikonium - com.whiletrue.iconstudio"
+        - "Hesap Makinesi - com.mehmet_akif_urey.hesap_makinesi"
+        - "Rüya Tabiri AI - com.mehmetakifurey.ruyatabiri"
+        - "Zikirmatik - com.mehmetakifurey.zikirmatik"
+        - "Screw Jam 3D - com.candyfeast.screwjam3d"
+    validations:
+      required: true
+  - type: dropdown
+    id: day
+    attributes:
+      label: Test Day
+      options:
+        - "Day 1 - Install"
+        - "Day 3-6 - Engagement Check"
+        - "Day 7 - Update Check"
+        - "Day 8-14 - Final Check"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Android Device & OS Version
+      placeholder: "e.g., Pixel 8 / Android 15"
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback, Bug, or UI Suggestion
+      placeholder: "What worked smoothly? Did you spot any clipping, lag, or confusing wording?"
+    validations:
+      required: true

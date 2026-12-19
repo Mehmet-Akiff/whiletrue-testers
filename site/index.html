@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>while(true); — Google Play Kapalı Test &amp; Geri Bildirim Portalı</title>
+  <meta name="description" content="while(true); Android uygulamaları için resmi Google Play 14 günlük kapalı test katılım, uygulama bağlantıları ve KVKK uyumlu geri bildirim portalı.">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #192442;
+      --border: #2a3963;
+      --text: #edf2ff;
+      --muted: #a5b4d4;
+      --accent: #4f8cff;
+      --accent-hover: #6aa0ff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #0b1020 0%, #0e1629 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: #8cb6ff; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.16);
+      color: #93bcff;
+      border: 1px solid rgba(79, 140, 255, 0.35);
+    }
+    h1 { margin: 4px 0 0; font-size: 24px; line-height: 1.25; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .lang-toggle { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 0 0 10px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-value { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #223059; }
+    .btn-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .app-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .app-head { display: flex; align-items: center; gap: 12px; }
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #0b1020;
+    }
+    .app-title { font-weight: 700; font-size: 15px; margin: 0; }
+    .app-pkg { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: var(--muted); word-break: break-all; }
+    .mission {
+      font-size: 12.5px;
+      color: #d6e2ff;
+      background: rgba(11, 16, 32, 0.55);
+      border-left: 3px solid var(--ok);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 0;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+    input[type="email"], input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0e1528;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0e1528;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .kvkk-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .notice {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #toast.show { opacity: 1; }
+    footer {
+      color: var(--muted);
+      font-size: 12.5px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 24px;
+      line-height: 1.65;
+    }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="badge" data-i18n="badge">while(true); • Resmi Google Play 14 Günlük Kapalı Test</span>
+        <h1 data-i18n="title">Beta Testçi Katılım &amp; Geri Bildirim Portalı</h1>
+        <p class="subtitle" data-i18n="subtitle">6 Android uygulaması • Tek Google Grubu ile anında erişim • Test-for-Test dostu • KVKK uyumlu</p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btn-tr">TR</button>
+        <button type="button" class="lang-btn" id="btn-en">EN</button>
+      </div>
+    </header>
+
+    <section>
+      <h2><span class="step-num">1</span><span data-i18n="step1_title">Anında Erişim İçin Google Grubuna Katılın</span></h2>
+      <p data-i18n="step1_desc">
+        Uygulamaları resmi Google Play bağlantısından indirebilmek için önce test Google Grubuna katılmanız yeterlidir. Gruba katılmak istemiyorsanız 3. adımda Gmail adresinizi bize ileterek e-posta listesine eklenebilirsiniz.
+      </p>
+      <div class="row-actions">
+        <a class="btn btn-primary" href="https://groups.google.com/g/testerscommunity" target="_blank" rel="noopener noreferrer" data-i18n="join_group_btn">Google Grubuna Katıl (Anında Erişim)</a>
+        <button type="button" class="btn btn-secondary" onclick="copyText('testers-community@googlegroups.com', true)">
+          <span data-i18n="copy_group_btn">Grup E-postasını Kopyala:</span> testers-community@googlegroups.com
+        </button>
+      </div>
+      <div class="timeline">
+        <div class="stat">
+          <div class="stat-label" data-i18n="stat_start_label">Test Başlangıcı (Gün 0)</div>
+          <div class="stat-value">19 Aralık 2026</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="stat_mid_label">Ara Güncelleme (Gün 7)</div>
+          <div class="stat-value">26 Aralık 2026</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="stat_end_label">Üretim Başvurusu (Gün 14)</div>
+          <div class="stat-value">2 Ocak 2027</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="stat_goal_label">Hedef Aktif Testçi</div>
+          <div class="stat-value">15+ (Min. 12)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="step-num">2</span><span data-i18n="step2_title">Uygulamaları Resmi Google Play Linkinden Yükleyin</span></h2>
+      <p data-i18n="step2_desc">
+        Önemli: Lütfen doğrudan APK kurmayın. Google Play'in etkileşimi doğrulaması için <strong>Web Katılım (Opt-In)</strong> → <strong>Play Store'dan Yükle</strong> adımlarını takip edin ve 14 gün boyunca 1–2 günde bir ~60 saniye açın.
+      </p>
+      <div class="apps-grid" id="apps-grid"></div>
+    </section>
+
+    <section>
+      <h2><span class="step-num">3</span><span data-i18n="step3_title">Gmail Kaydı, Geri Bildirim &amp; Karşılıklı Test (Test-for-Test)</span></h2>
+      <p data-i18n="step3_desc">
+        Aşağıdaki form e-posta istemcinizde otomatik etiketlenmiş <code>[PLAY-TESTER]</code> kaydı oluşturur (doğrudan sistemimize işlenir) veya e-postasız açık GitHub QA raporu açar.
+      </p>
+      <form id="tester-form" onsubmit="return false;">
+        <div class="form-grid">
+          <label class="field">
+            <span data-i18n="lbl_email">Google Play Gmail Adresiniz (yalnızca e-posta kaydı için)</span>
+            <input type="email" id="tester-email" placeholder="ornek@gmail.com" autocomplete="email">
+          </label>
+          <label class="field">
+            <span data-i18n="lbl_device">Android Cihaz &amp; Sürüm</span>
+            <input type="text" id="tester-device" placeholder="Örn: Samsung S23 / Android 14">
+          </label>
+          <label class="field">
+            <span data-i18n="lbl_day">Test Günü</span>
+            <select id="tester-day">
+              <option value="Day 1 - Install">Day 1 - Install / İlk Kurulum</option>
+              <option value="Day 3-6 - Engagement Check">Day 3-6 - Engagement Check</option>
+              <option value="Day 7 - Update Check">Day 7 - Update Check / Ara Güncelleme</option>
+              <option value="Day 8-14 - Final Check">Day 8-14 - Final Check / Son Kontrol</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="lbl_exchange">Test-for-Test: Kendi Uygulama/Grup Linkiniz (İsteğe Bağlı)</span>
+            <input type="url" id="tester-exchange" placeholder="https://play.google.com/apps/testing/...">
+          </label>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13px;" data-i18n="lbl_apps">Yüklediğiniz / Test Ettiğiniz Uygulamalar</strong>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectAllApps()" data-i18n="select_all_btn">Tüm 6 Uygulamayı Seç</button>
+          </div>
+          <div class="checks-grid" id="apps-checks"></div>
+        </div>
+
+        <label class="field">
+          <span data-i18n="lbl_feedback">Kısa Geri Bildirim / Hata Notu (Üretim onayı için çok değerli)</span>
+          <textarea id="tester-feedback" placeholder="Arayüz düzgün açıldı mı? Küçük ekranda taşma, hız veya çeviri öneriniz var mı?"></textarea>
+        </label>
+
+        <label class="kvkk-box">
+          <input type="checkbox" id="kvkk-consent" required>
+          <span data-i18n="kvkk_text">
+            6698 sayılı KVKK kapsamında <strong>Aydınlatma Metnini</strong> ve <a href="https://mehmet-akiff.github.io/whiletrue-legal/" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a>'nı okudum. Gmail adresimin yalnızca Google Play kapalı test listesine ekleme ve test hatırlatması amacıyla işlenmesini kabul ediyorum. İstediğim zaman <strong>TEST-IPTAL</strong> yazarak e-posta ile kaydımın silinmesini talep edebilirim.
+          </span>
+        </label>
+
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" onclick="submitViaEmail()" data-i18n="btn_gmail_submit">Gmail ile Kaydol &amp; Geri Bildirim Gönder</button>
+          <button type="button" class="btn btn-ok" onclick="submitViaGitHub()" data-i18n="btn_github_submit">GitHub QA Raporu Aç (E-postasız Açık Kanıt)</button>
+          <button type="button" class="btn btn-secondary" onclick="copyStructuredPayload()" data-i18n="btn_copy_payload">Kayıt Metnini Kopyala</button>
+        </div>
+        <p class="notice" id="form-notice" data-i18n="privacy_note">
+          Gizlilik Güvencesi: GitHub QA raporlarına e-posta adresiniz <strong>eklenmez</strong>. Kişisel e-postalar hiçbir açık depoda tutulmaz; yalnızca geliştiricinin yerel test listesinde saklanır.
+        </p>
+      </form>
+    </section>
+
+    <footer>
+      <strong>Veri Sorumlusu &amp; İletişim (5651 / 6698 KVKK / 6563 ETK):</strong> while(true); — Mehmet Akif Ürey &bull; Yer sağlayıcı: GitHub Pages (GitHub, Inc.) &bull;
+      İletişim &amp; Künye: <a href="mailto:mehmetaurey03@gmail.com">mehmetaurey03@gmail.com</a> &bull;
+      <a href="https://mehmet-akiff.github.io/whiletrue-legal/" target="_blank" rel="noopener noreferrer">Gizlilik Politikaları &amp; KVKK Aydınlatma Metinleri</a><br>
+      <strong>Çıkış / Ret / Testten Ayrılma (Opt-Out):</strong> İstediğiniz an Google Play web katılım bağlantısından ayrılabilir veya <a href="mailto:mehmetakifurey@gmail.com?subject=TEST-IPTAL&body=Lutfen%20e-posta%20adresimi%20test%20listesinden%20silin.">TEST-IPTAL</a> konusuyla e-posta göndererek test listesinden ve hatırlatmalardan çıkabilirsiniz.<br>
+      <strong>Çerez Politikası:</strong> Bu portal yalnızca kapalı test katılımı içindir (tamamen ücretsizdir) ve hiçbir çerez (cookie), reklam izleyicisi, harici font CDN'i veya üçüncü taraf analitik kullanmaz.
+    </footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const APPS = [
+      {
+        slug: "mesh_rescue",
+        pkg: "com.whiletrue.mesh_rescue",
+        icon: "./icons/mesh_rescue.png",
+        nameTr: "Acil Durum Haberleşme (MeshRescue)",
+        nameEn: "MeshRescue Emergency Mesh",
+        missionTr: "Kurtarıcı radarını aç, sağlık kartı önizlemesini ve çevrimdışı sohbet ekranını kontrol et.",
+        missionEn: "Open the rescuer radar screen, inspect the emergency health card, and browse offline chat UI."
+      },
+      {
+        slug: "ikonium",
+        pkg: "com.whiletrue.iconstudio",
+        icon: "./icons/ikonium.png",
+        nameTr: "Ikonium",
+        nameEn: "Ikonium Icon & Theme Studio",
+        missionTr: "1 adet 3D cam efektli simge önizle, renk/boyut ayarlarını değiştir ve kısayol ekranını aç.",
+        missionEn: "Preview one 3D glass icon, tweak color/size sliders, and inspect the shortcut launcher screen."
+      },
+      {
+        slug: "hesap_makinesi",
+        pkg: "com.mehmet_akif_urey.hesap_makinesi",
+        icon: "./icons/hesap_makinesi.png",
+        nameTr: "Hesap Makinesi",
+        nameEn: "Scientific Calculator",
+        missionTr: "3 temel ve 2 bilimsel işlem yap, geçmiş listesini kontrol edip temizle.",
+        missionEn: "Run 3 basic and 2 scientific calculations, then open and clear the history panel."
+      },
+      {
+        slug: "ruya_tabiri",
+        pkg: "com.mehmetakifurey.ruyatabiri",
+        icon: "./icons/ruya_tabiri.png",
+        nameTr: "Rüya Tabiri AI",
+        nameEn: "Dream Interpreter AI",
+        missionTr: "Kısa bir rüya metni gir, analiz ekranını ve sesli giriş arayüzünü test et.",
+        missionEn: "Enter a short sample dream, test the interpretation layout, and inspect voice-input controls."
+      },
+      {
+        slug: "zikirmatik",
+        pkg: "com.mehmetakifurey.zikirmatik",
+        icon: "./icons/zikirmatik.png",
+        nameTr: "Zikirmatik",
+        nameEn: "Zikirmatik Dhikr Counter",
+        missionTr: "Bir zikir seç, sayacı 10 kez artır, uygulamayı kapatıp açarak kayıtlı kaldığını doğrula.",
+        missionEn: "Select a counter item, increment 10 times, reopen the app, and confirm persistence."
+      },
+      {
+        slug: "screw_jam_3d",
+        pkg: "com.candyfeast.screwjam3d",
+        icon: "./icons/screw_jam_3d.png",
+        nameTr: "Screw Jam 3D",
+        nameEn: "Screw Jam 3D",
+        missionTr: "1. seviyeyi aç, birkaç vida sökme hamlesi yap ve ayarlar ses kontrollerini test et.",
+        missionEn: "Launch Level 1, unscrew a few bolts, and toggle sound/settings controls."
+      }
+    ];
+
+    const I18N = {
+      tr: {
+        badge: "while(true); • Resmi Google Play 14 Günlük Kapalı Test",
+        title: "Beta Testçi Katılım & Geri Bildirim Portalı",
+        subtitle: "6 Android uygulaması • Tek Google Grubu ile anında erişim • Test-for-Test dostu • KVKK uyumlu",
+        step1_title: "Anında Erişim İçin Google Grubuna Katılın",
+        step1_desc: "Uygulamaları resmi Google Play bağlantısından indirebilmek için önce test Google Grubuna katılmanız yeterlidir. Gruba katılmak istemiyorsanız 3. adımda Gmail adresinizi bize ileterek e-posta listesine eklenebilirsiniz.",
+        join_group_btn: "Google Grubuna Katıl (Anında Erişim)",
+        copy_group_btn: "Grup E-postasını Kopyala:",
+        stat_start_label: "Test Başlangıcı (Gün 0)",
+        stat_mid_label: "Ara Güncelleme (Gün 7)",
+        stat_end_label: "Üretim Başvurusu (Gün 14)",
+        stat_goal_label: "Hedef Aktif Testçi",
+        step2_title: "Uygulamaları Resmi Google Play Linkinden Yükleyin",
+        step2_desc: "Önemli: Lütfen doğrudan APK kurmayın. Google Play'in etkileşimi doğrulaması için Web Katılım (Opt-In) → Play Store'dan Yükle adımlarını takip edin ve 14 gün boyunca 1–2 günde bir ~60 saniye açın.",
+        step3_title: "Gmail Kaydı, Geri Bildirim & Karşılıklı Test (Test-for-Test)",
+        step3_desc: "Aşağıdaki form e-posta istemcinizde otomatik etiketlenmiş [PLAY-TESTER] kaydı oluşturur (doğrudan sistemimize işlenir) veya e-postasız açık GitHub QA raporu açar.",
+        lbl_email: "Google Play Gmail Adresiniz (yalnızca e-posta kaydı için)",
+        lbl_device: "Android Cihaz & Sürüm",
+        lbl_day: "Test Günü",
+        lbl_exchange: "Test-for-Test: Kendi Uygulama/Grup Linkiniz (İsteğe Bağlı)",
+        lbl_apps: "Yüklediğiniz / Test Ettiğiniz Uygulamalar",
+        select_all_btn: "Tüm 6 Uygulamayı Seç",
+        lbl_feedback: "Kısa Geri Bildirim / Hata Notu (Üretim onayı için çok değerli)",
+        kvkk_text: "6698 sayılı KVKK kapsamında Aydınlatma Metnini ve <a href=\"https://mehmet-akiff.github.io/whiletrue-legal/\" target=\"_blank\" rel=\"noopener noreferrer\">Gizlilik Politikası</a>'nı okudum. Gmail adresimin yalnızca Google Play kapalı test listesine ekleme ve test hatırlatması amacıyla işlenmesini kabul ediyorum. İstediğim zaman <strong>TEST-IPTAL</strong> yazarak kaydımın silinmesini talep edebilirim.",
+        btn_gmail_submit: "Gmail ile Kaydol & Geri Bildirim Gönder",
+        btn_github_submit: "GitHub QA Raporu Aç (E-postasız Açık Kanıt)",
+        btn_copy_payload: "Kayıt Metnini Kopyala",
+        privacy_note: "Gizlilik Güvencesi: GitHub QA raporlarına e-posta adresiniz eklenmez. Kişisel e-postalar hiçbir açık depoda tutulmaz.",
+        optin_btn: "Web Katılım (Opt-In)",
+        store_btn: "Play Store",
+        copy_link: "Linki Kopyala",
+        mission_prefix: "Günlük 60 sn görev: ",
+        copied: "Kopyalandı!",
+        need_kvkk: "Lütfen KVKK onay kutusunu işaretleyin."
+      },
+      en: {
+        badge: "while(true); • Official Google Play 14-Day Closed Test",
+        title: "Beta Tester Recruitment & Feedback Portal",
+        subtitle: "6 Android apps • Instant Google Group access • Test-for-Test friendly • Privacy-first",
+        step1_title: "Join the Google Group for Instant Access",
+        step1_desc: "Join the Google Group below to unlock all 6 official Google Play closed-testing links instantly. Prefer email-list opt-in? Send your Gmail in Step 3.",
+        join_group_btn: "Join Google Group (Instant Access)",
+        copy_group_btn: "Copy Group Email:",
+        stat_start_label: "Test Window Start (Day 0)",
+        stat_mid_label: "Mid-Test Update (Day 7)",
+        stat_end_label: "Production Review (Day 14)",
+        stat_goal_label: "Target Active Testers",
+        step2_title: "Opt-In & Install via Official Google Play Links",
+        step2_desc: "Important: Do NOT sideload APKs. Tap Web Opt-In → Play Store to install officially, and open the app for ~60 seconds every 1–2 days for 14 consecutive days.",
+        step3_title: "Register Gmail, Log Feedback & Test-for-Test Exchange",
+        step3_desc: "Submit a structured [PLAY-TESTER] email directly to our tracker, or open an anonymized GitHub QA issue (your email is never included publicly).",
+        lbl_email: "Your Google Play Gmail (private registration only)",
+        lbl_device: "Android Device & OS Version",
+        lbl_day: "Test Day",
+        lbl_exchange: "Test-for-Test: Your Own App / Group Link (Optional)",
+        lbl_apps: "Apps Installed / Tested",
+        select_all_btn: "Select All 6 Apps",
+        lbl_feedback: "Short Feedback or Bug Note (Essential for Production Review)",
+        kvkk_text: "I have read the Privacy Notice and <a href=\"https://mehmet-akiff.github.io/whiletrue-legal/\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a> (KVKK 6698). I agree to have my Gmail used solely for Google Play closed testing opt-in and test reminders, and I may opt out anytime by sending <strong>TEST-IPTAL</strong>.",
+        btn_gmail_submit: "Register & Send Feedback via Gmail",
+        btn_github_submit: "Open GitHub QA Issue (No Email / Public Proof)",
+        btn_copy_payload: "Copy Registration Text",
+        privacy_note: "Privacy Guarantee: Your email is never sent to GitHub Issues or stored in any public repository.",
+        optin_btn: "Web Opt-In",
+        store_btn: "Play Store",
+        copy_link: "Copy Link",
+        mission_prefix: "Daily 60s task: ",
+        copied: "Copied!",
+        need_kvkk: "Please check the privacy acknowledgment box first."
+      }
+    };
+
+    let currentLang = "tr";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, toastOnly) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(I18N[currentLang].copied)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      if (!toastOnly) return;
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(I18N[currentLang].copied);
+    }
+
+    function renderApps() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById("apps-grid");
+      grid.innerHTML = APPS.map(app => {
+        const optIn = `https://play.google.com/apps/testing/${app.pkg}`;
+        const store = `https://play.google.com/store/apps/details?id=${app.pkg}`;
+        const name = currentLang === "tr" ? app.nameTr : app.nameEn;
+        const mission = currentLang === "tr" ? app.missionTr : app.missionEn;
+        const waText = encodeURIComponent(`${name} — Google Play 14-day closed test:\nOpt-In: ${optIn}\nPortal: https://mehmet-akiff.github.io/whiletrue-testers/`);
+        const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(optIn)}&text=${encodeURIComponent(name + " — Closed Test")}`;
+        return `
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="${app.icon}" alt="${name}" loading="lazy">
+              <div>
+                <h3 class="app-title">${name}</h3>
+                <div class="app-pkg">${app.pkg}</div>
+              </div>
+            </div>
+            <p class="mission"><strong>${t.mission_prefix}</strong>${mission}</p>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="${optIn}" target="_blank" rel="noopener noreferrer">${t.optin_btn}</a>
+              <a class="btn btn-secondary btn-sm" href="${store}" target="_blank" rel="noopener noreferrer">${t.store_btn}</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${optIn}', true)">${t.copy_link}</button>
+              <a class="btn btn-ok btn-sm" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn-secondary btn-sm" href="${tgUrl}" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+          </article>`;
+      }).join("");
+
+      const checks = document.getElementById("apps-checks");
+      const previouslyChecked = new Set(Array.from(document.querySelectorAll(".app-cb:checked")).map(i => i.value));
+      checks.innerHTML = APPS.map(app => {
+        const name = currentLang === "tr" ? app.nameTr : app.nameEn;
+        const checkedAttr = previouslyChecked.has(app.pkg) ? " checked" : "";
+        return `<label class="check-item"><input type="checkbox" class="app-cb" value="${app.pkg}"${checkedAttr}><span>${name}</span></label>`;
+      }).join("");
+    }
+
+    function selectAllApps() {
+      document.querySelectorAll(".app-cb").forEach(cb => { cb.checked = true; });
+    }
+
+    function getFormData() {
+      const apps = Array.from(document.querySelectorAll(".app-cb:checked")).map(i => i.value);
+      return {
+        email: document.getElementById("tester-email").value.trim(),
+        device: document.getElementById("tester-device").value.trim(),
+        day: document.getElementById("tester-day").value,
+        exchange: document.getElementById("tester-exchange").value.trim(),
+        apps: apps.length ? apps.join(", ") : "all",
+        feedback: document.getElementById("tester-feedback").value.trim(),
+        consent: document.getElementById("kvkk-consent").checked
+      };
+    }
+
+    function buildStructuredBody(data, includeEmail) {
+      const lines = [];
+      if (includeEmail && data.email) lines.push(`TESTER_EMAIL: ${data.email}`);
+      if (data.device) lines.push(`DEVICE: ${data.device}`);
+      lines.push(`APPS: ${data.apps}`);
+      lines.push(`DAY: ${data.day}`);
+      if (data.exchange && includeEmail) lines.push(`TEST_FOR_TEST_LINK: ${data.exchange}`);
+      lines.push(`FEEDBACK: ${data.feedback || "Installed and opened via Google Play closed testing."}`);
+      return lines.join("\n");
+    }
+
+    function submitViaEmail() {
+      const data = getFormData();
+      if (!data.consent) {
+        alert(I18N[currentLang].need_kvkk);
+        return;
+      }
+      const subject = encodeURIComponent("[PLAY-TESTER] Closed Test Registration and Feedback");
+      const body = encodeURIComponent(buildStructuredBody(data, true));
+      window.location.href = `mailto:mehmetakifurey@gmail.com?cc=mehmetaurey03@gmail.com&subject=${subject}&body=${body}`;
+    }
+
+    function submitViaGitHub() {
+      const data = getFormData();
+      const title = encodeURIComponent(`[QA] ${data.day} — ${data.device || "Android Device"}`);
+      const body = encodeURIComponent(buildStructuredBody(data, false));
+      window.open(`https://github.com/Mehmet-Akiff/whiletrue-testers/issues/new?title=${title}&body=${body}&labels=qa-feedback`, "_blank", "noopener,noreferrer");
+    }
+
+    function copyStructuredPayload() {
+      const data = getFormData();
+      copyText(buildStructuredBody(data, true), true);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-tr").classList.toggle("active", lang === "tr");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key] !== undefined) {
+          el.innerHTML = I18N[lang][key];
+        }
+      });
+      renderApps();
+    }
+
+    document.getElementById("btn-tr").addEventListener("click", () => setLanguage("tr"));
+    document.getElementById("btn-en").addEventListener("click", () => setLanguage("en"));
+    setLanguage("tr");
+  </script>
+</body>
+</html>
