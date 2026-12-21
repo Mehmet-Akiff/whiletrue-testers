@@ -237,6 +237,22 @@
       margin-top: 24px;
       line-height: 1.65;
     }
+    .badge-ok {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      margin-top: 4px;
+    }
+    .app-card.is-prod {
+      border-color: rgba(34, 197, 94, 0.35);
+      opacity: 0.92;
+    }
     .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
   </style>
 </head>
@@ -246,7 +262,7 @@
       <div class="brand">
         <span class="badge" data-i18n="badge">while(true); • Resmi Google Play 14 Günlük Kapalı Test</span>
         <h1 data-i18n="title">Beta Testçi Katılım &amp; Geri Bildirim Portalı</h1>
-        <p class="subtitle" data-i18n="subtitle">6 Android uygulaması • Tek Google Grubu ile anında erişim • Test-for-Test dostu • KVKK uyumlu</p>
+        <p class="subtitle" data-i18n="subtitle">5 aktif kapalı test uygulaması • 1 uygulama üretimde • Tek Google Grubu ile anında erişim • KVKK uyumlu</p>
       </div>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" id="btn-tr">TR</button>
@@ -326,7 +342,7 @@
         <div style="margin-top:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:13px;" data-i18n="lbl_apps">Yüklediğiniz / Test Ettiğiniz Uygulamalar</strong>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="selectAllApps()" data-i18n="select_all_btn">Tüm 6 Uygulamayı Seç</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectAllApps()" data-i18n="select_all_btn">Tüm 5 Uygulamayı Seç</button>
           </div>
           <div class="checks-grid" id="apps-checks"></div>
         </div>
@@ -390,8 +406,9 @@
         icon: "./icons/hesap_makinesi.png",
         nameTr: "Hesap Makinesi",
         nameEn: "Scientific Calculator",
-        missionTr: "3 temel ve 2 bilimsel işlem yap, geçmiş listesini kontrol edip temizle.",
-        missionEn: "Run 3 basic and 2 scientific calculations, then open and clear the history panel."
+        isProduction: true,
+        missionTr: "Bu uygulama Google Play'de zaten Üretim'de yayındadır! Doğrudan indirip deneyebilirsiniz.",
+        missionEn: "Already live in Google Play Production! Feel free to install and use it directly."
       },
       {
         slug: "ruya_tabiri",
@@ -426,7 +443,7 @@
       tr: {
         badge: "while(true); • Resmi Google Play 14 Günlük Kapalı Test",
         title: "Beta Testçi Katılım & Geri Bildirim Portalı",
-        subtitle: "6 Android uygulaması • Tek Google Grubu ile anında erişim • Test-for-Test dostu • KVKK uyumlu",
+        subtitle: "5 aktif kapalı test uygulaması • 1 uygulama üretimde • Tek Google Grubu ile anında erişim • KVKK uyumlu",
         step1_title: "Anında Erişim İçin Google Grubuna Katılın",
         step1_desc: "Uygulamaları resmi Google Play bağlantısından indirebilmek için önce test Google Grubuna katılmanız yeterlidir. Gruba katılmak istemiyorsanız 3. adımda Gmail adresinizi bize ileterek e-posta listesine eklenebilirsiniz.",
         join_group_btn: "Google Grubuna Katıl (Anında Erişim)",
@@ -444,7 +461,7 @@
         lbl_day: "Test Günü",
         lbl_exchange: "Test-for-Test: Kendi Uygulama/Grup Linkiniz (İsteğe Bağlı)",
         lbl_apps: "Yüklediğiniz / Test Ettiğiniz Uygulamalar",
-        select_all_btn: "Tüm 6 Uygulamayı Seç",
+        select_all_btn: "Tüm 5 Uygulamayı Seç",
         lbl_feedback: "Kısa Geri Bildirim / Hata Notu (Üretim onayı için çok değerli)",
         kvkk_text: "6698 sayılı KVKK kapsamında Aydınlatma Metnini ve <a href=\"https://mehmet-akiff.github.io/whiletrue-legal/\" target=\"_blank\" rel=\"noopener noreferrer\">Gizlilik Politikası</a>'nı okudum. Gmail adresimin yalnızca Google Play kapalı test listesine ekleme ve test hatırlatması amacıyla işlenmesini kabul ediyorum. İstediğim zaman <strong>TEST-IPTAL</strong> yazarak kaydımın silinmesini talep edebilirim.",
         btn_gmail_submit: "Gmail ile Kaydol & Geri Bildirim Gönder",
@@ -455,15 +472,17 @@
         store_btn: "Play Store",
         copy_link: "Linki Kopyala",
         mission_prefix: "Günlük 60 sn görev: ",
+        prod_badge: "Yayında (Üretim)",
+        prod_prefix: "Durum: ",
         copied: "Kopyalandı!",
         need_kvkk: "Lütfen KVKK onay kutusunu işaretleyin."
       },
       en: {
         badge: "while(true); • Official Google Play 14-Day Closed Test",
         title: "Beta Tester Recruitment & Feedback Portal",
-        subtitle: "6 Android apps • Instant Google Group access • Test-for-Test friendly • Privacy-first",
+        subtitle: "5 active closed-test apps • 1 already live in Production • Instant Google Group access • Privacy-first",
         step1_title: "Join the Google Group for Instant Access",
-        step1_desc: "Join the Google Group below to unlock all 6 official Google Play closed-testing links instantly. Prefer email-list opt-in? Send your Gmail in Step 3.",
+        step1_desc: "Join the Google Group below to unlock all 5 official Google Play closed-testing links instantly. Prefer email-list opt-in? Send your Gmail in Step 3.",
         join_group_btn: "Join Google Group (Instant Access)",
         copy_group_btn: "Copy Group Email:",
         stat_start_label: "Test Window Start (Day 0)",
@@ -479,7 +498,7 @@
         lbl_day: "Test Day",
         lbl_exchange: "Test-for-Test: Your Own App / Group Link (Optional)",
         lbl_apps: "Apps Installed / Tested",
-        select_all_btn: "Select All 6 Apps",
+        select_all_btn: "Select All 5 Apps",
         lbl_feedback: "Short Feedback or Bug Note (Essential for Production Review)",
         kvkk_text: "I have read the Privacy Notice and <a href=\"https://mehmet-akiff.github.io/whiletrue-legal/\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a> (KVKK 6698). I agree to have my Gmail used solely for Google Play closed testing opt-in and test reminders, and I may opt out anytime by sending <strong>TEST-IPTAL</strong>.",
         btn_gmail_submit: "Register & Send Feedback via Gmail",
@@ -490,6 +509,8 @@
         store_btn: "Play Store",
         copy_link: "Copy Link",
         mission_prefix: "Daily 60s task: ",
+        prod_badge: "Live in Production",
+        prod_prefix: "Status: ",
         copied: "Copied!",
         need_kvkk: "Please check the privacy acknowledgment box first."
       }
@@ -526,27 +547,33 @@
     function renderApps() {
       const t = I18N[currentLang];
       const grid = document.getElementById("apps-grid");
-      grid.innerHTML = APPS.map(app => {
+      const sortedApps = [...APPS].sort((a, b) => (a.isProduction ? 1 : 0) - (b.isProduction ? 1 : 0));
+      grid.innerHTML = sortedApps.map(app => {
         const optIn = `https://play.google.com/apps/testing/${app.pkg}`;
         const store = `https://play.google.com/store/apps/details?id=${app.pkg}`;
         const name = currentLang === "tr" ? app.nameTr : app.nameEn;
         const mission = currentLang === "tr" ? app.missionTr : app.missionEn;
-        const waText = encodeURIComponent(`${name} — Google Play 14-day closed test:\nOpt-In: ${optIn}\nPortal: https://mehmet-akiff.github.io/whiletrue-testers/`);
-        const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(optIn)}&text=${encodeURIComponent(name + " — Closed Test")}`;
+        const shareUrl = app.isProduction ? store : optIn;
+        const waText = encodeURIComponent(`${name} — Google Play:\n${shareUrl}\nPortal: https://mehmet-akiff.github.io/whiletrue-testers/`);
+        const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(name)}`;
+        const prodBadge = app.isProduction ? `<span class="badge-ok">${t.prod_badge}</span>` : "";
+        const optInHtml = app.isProduction ? "" : `<a class="btn btn-primary btn-sm" href="${optIn}" target="_blank" rel="noopener noreferrer">${t.optin_btn}</a>`;
+        const storeClass = app.isProduction ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
         return `
-          <article class="app-card">
+          <article class="app-card${app.isProduction ? " is-prod" : ""}">
             <div class="app-head">
               <img class="app-icon" src="${app.icon}" alt="${name}" loading="lazy">
               <div>
                 <h3 class="app-title">${name}</h3>
                 <div class="app-pkg">${app.pkg}</div>
+                ${prodBadge}
               </div>
             </div>
-            <p class="mission"><strong>${t.mission_prefix}</strong>${mission}</p>
+            <p class="mission"><strong>${app.isProduction ? t.prod_prefix : t.mission_prefix}</strong>${mission}</p>
             <div class="actions">
-              <a class="btn btn-primary btn-sm" href="${optIn}" target="_blank" rel="noopener noreferrer">${t.optin_btn}</a>
-              <a class="btn btn-secondary btn-sm" href="${store}" target="_blank" rel="noopener noreferrer">${t.store_btn}</a>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${optIn}', true)">${t.copy_link}</button>
+              ${optInHtml}
+              <a class="${storeClass}" href="${store}" target="_blank" rel="noopener noreferrer">${t.store_btn}</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${shareUrl}', true)">${t.copy_link}</button>
               <a class="btn btn-ok btn-sm" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               <a class="btn btn-secondary btn-sm" href="${tgUrl}" target="_blank" rel="noopener noreferrer">Telegram</a>
             </div>
@@ -555,7 +582,7 @@
 
       const checks = document.getElementById("apps-checks");
       const previouslyChecked = new Set(Array.from(document.querySelectorAll(".app-cb:checked")).map(i => i.value));
-      checks.innerHTML = APPS.map(app => {
+      checks.innerHTML = APPS.filter(app => !app.isProduction).map(app => {
         const name = currentLang === "tr" ? app.nameTr : app.nameEn;
         const checkedAttr = previouslyChecked.has(app.pkg) ? " checked" : "";
         return `<label class="check-item"><input type="checkbox" class="app-cb" value="${app.pkg}"${checkedAttr}><span>${name}</span></label>`;
