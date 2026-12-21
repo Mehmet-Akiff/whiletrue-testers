@@ -4,7 +4,7 @@ Public bilingual (TR/EN) closed-testing recruitment portal, structured QA feedba
 
 - **Live Tester Portal:** https://mehmet-akiff.github.io/whiletrue-testers/
 - **Privacy & Legal Hub (KVKK 6698):** https://mehmet-akiff.github.io/whiletrue-legal/
-- **Google Group (Instant Opt-In):** `testers-community@googlegroups.com` — https://groups.google.com/g/testerscommunity
+- **Google Group (Instant Opt-In):** `testers-community@googlegroups.com` — https://groups.google.com/g/testers-community
 
 > **Privacy Note (KVKK 6698):** Personal tester email lists (`data/`, `exports/`, `*.db`, `*.csv`) are strictly excluded via `.gitignore` and never committed to this public repository. Only anonymized QA feedback issues are accepted publicly.
 
